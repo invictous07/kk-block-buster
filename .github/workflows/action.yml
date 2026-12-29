@@ -1,3 +1,4 @@
+
 name: Blockbuster Deploy
 
 on:
@@ -9,18 +10,22 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
+
       - name: Run a one-line script
         run: echo "Building the blockbuster project!"
 
   deploy:
     runs-on: ubuntu-latest
     needs: build
+
     steps:
+      - name: Display Blockbuster ASCII Art
+        uses: mscoutermarsh/ascii-art-action@master
+        with:
+          text: 'KodeKloud Block Buster'
+
       - name: Deploy to Blockbuster
-         - uses: mscoutermarsh/ascii-art-action@master
-           with:
-            text: 'KodeKloud Block Buster'
         run: |
           echo "Deploying to the Blockbuster server..."
           echo "Deployment successful! Your project is now live."
